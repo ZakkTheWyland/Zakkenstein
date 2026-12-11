@@ -1,0 +1,2 @@
+Cartella dati di Skyrc NC3000 Pro: qui Zakkenstein salva sessioni, registri e archivio. I file di dati non vanno caricati su GitHub.
+Data folder for Skyrc NC3000 Pro: Zakkenstein saves sessions, logs and archive here. Data files are not uploaded to GitHub.

@@ -1,0 +1,2 @@
+Cartella dati di Toolkit M8D: qui Zakkenstein salva sessioni, registri e archivio. I file di dati non vanno caricati su GitHub.
+Data folder for Toolkit M8D: Zakkenstein saves sessions, logs and archive here. Data files are not uploaded to GitHub.

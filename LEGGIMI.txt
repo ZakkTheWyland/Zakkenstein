@@ -1,0 +1,351 @@
+ZAKKENSTEIN
+===========
+
+LINGUA / LANGUAGE
+Sotto il titolo della pagina iniziale scegli Italiano o English: tutta l'app
+cambia lingua subito, senza ricaricare e senza interrompere un registro.
+Below the title of the start page choose Italiano or English: the whole app
+switches language right away, without reloading or stopping a log.
+
+App da browser per i caricatori usati nel Mini 4WD: telemetria in tempo reale,
+programmi del firmware, sequenze a piu' passi, accoppiamento delle pile
+(indice di scarica e IR) e archivio delle celle. Tutto in un'unica pagina,
+Zakkenstein.html, con un menu iniziale da cui scegli il caricatore.
+
+Caricatori:
+- SkyRC NC3000 Octa ...... disponibile (Bluetooth)
+- SkyRC NC3000 Pro ....... work in progress
+- Graupner Ultra Duo ..... disponibile (Plus 40/45/50/60/80, USB in tempo reale)
+- ToolkitRC M8D .......... disponibile (registri della scheda SD)
+
+
+COSA SERVE
+----------
+
+- Mac con macOS recente, oppure Windows 10 (versione 1703 o successiva) o
+  Windows 11.
+- Bluetooth Low Energy (4.0 o superiore) per i caricatori Bluetooth. Sui PC
+  fissi senza Bluetooth basta una chiavetta BLE.
+- Google Chrome o Microsoft Edge aggiornati. Safari e Firefox non supportano il
+  Bluetooth dalle pagine web.
+
+
+AVVIO
+-----
+
+Non serve installare nulla.
+
+- Dal sito del progetto: apri l'indirizzo della pagina in Chrome o Edge.
+- Dalla copia scaricata: fai doppio clic su Zakkenstein.html e, se si apre in
+  un altro browser, aprilo con Chrome o Edge.
+
+Nel menu scegli il caricatore. Con la "i" su ogni scheda apri la sua guida, con
+la "i" grande in basso le informazioni sul progetto.
+
+Per l'NC3000 Octa: premi "Connetti caricatore" e scegli il dispositivo che si
+chiama "#Charger...". Non abbinare l'Octa dalle impostazioni Bluetooth del
+sistema: il collegamento si fa dall'app. "Menu" in alto a sinistra riporta al
+menu iniziale.
+
+
+CARTELLA DATI
+-------------
+
+La prima volta premi "Scegli la cartella Zakkenstein" in fondo al menu e
+seleziona la cartella che contiene Zakkenstein.html. L'app crea una
+sottocartella per ogni caricatore e ci salva i suoi dati:
+
+  Zakkenstein/
+  |- Zakkenstein.html
+  |- Skyrc NC3000 Octa/   sessioni/ (CSV ed Excel) e archivio-octa.json
+  |- Skyrc NC3000 Pro/
+  |- Graupner Ultraduo/   registri CSV dell'Ultra Duo
+  |- Toolkit M8D/         registri/ e archivio-m8d.json
+
+Se alla riapertura Chrome chiede di nuovo il permesso, basta un clic su
+"Riattiva la cartella" in fondo al menu.
+
+Nuova versione in un'altra cartella: Chrome ricorda la cartella dati scelta
+con la versione precedente. Il menu lo segnala in arancione ("questa pagina e'
+in ..."): premi "Cambia cartella" e scegli la cartella che contiene il nuovo
+Zakkenstein.html. Le cartelle dei caricatori vengono create li' da sole e da
+quel momento tutti i dati vanno nella nuova cartella.
+
+
+GRAUPNER ULTRA DUO PLUS
+=======================
+
+1. Collega l'Ultra Duo al computer con il cavo USB e chiudi DataExplorer o
+   altri programmi che usano la porta.
+2. Nel menu apri "Ultra Duo", scegli il modello (Plus 40, 45, 50, 60 o 80) e
+   l'uscita da registrare (Uscita 1, Uscita 2 o Entrambe).
+3. La prima volta premi "Collega Ultra Duo" e scegli la porta: su Mac si
+   chiama di solito usbserial..., su Windows COM.... Su Windows, se la porta
+   non compare, installa il driver USB del caricatore (lo stesso che usa
+   DataExplorer).
+
+Il registro si avvia con "Avvia registro". Riprende da solo, in un nuovo file,
+solo se si era interrotto: cavo staccato e ricollegato, PC in standby, oppure
+pagina chiusa per sbaglio e riaperta entro 30 minuti. Dopo "Ferma registro", o
+aprendo una versione nuova di Zakkenstein.html, non si collega da solo.
+
+Ogni secondo l'app legge tensione del pacco e delle celle, corrente,
+capacita', potenza, energia, temperatura, alimentazione e bilanciamento. Con
+la cartella Zakkenstein autorizzata il registro di ogni uscita viene salvato
+ogni 5 secondi in Graupner Ultraduo/ come aaaa_mm_gg_hh_mm_modello_OutputX.csv
+(nuovo file oltre i 100 MB). Se all'apertura Chrome chiede di riattivare la
+cartella, i dati raccolti nel frattempo vengono scritti appena la riattivi;
+senza cartella, a fine registro usa "Scarica CSV".
+Se i dati si fermano per piu' di 3 secondi il pannello segna un'interruzione.
+"Carica file" riapre i CSV salvati;
+"Prova con un registro di esempio" mostra la pagina senza caricatore.
+
+
+Accoppiamento (solo lettura, l'Ultra Duo si comanda dai suoi tasti):
+assegna le celle alle posizioni dell'uscita (Cella 1, Cella 2...) dalla
+colonna Posizione di Archivio celle, oppure dal menu accanto a ogni cella
+nella legenda del grafico (mostra la pila presente in quella posizione). Quando cambi le pile in un'uscita, cambia
+la posizione: vale per le scariche da quel momento, e quelle gia' fatte restano
+alle celle di prima. Per una scarica gia' fatta, il codice si corregge dal
+Grafico storico. Ogni scarica viene
+registrata, a qualunque corrente: l'app prende la tensione a riposo alla fine
+della pausa (0 s), quella a 15, 30, 45, 60 e 90 s e la tensione media di ogni
+cella su tutta la scarica. "Migliori coppie" abbina le celle con la
+differenza piu' bassa e segnala le coppie misurate a correnti diverse; "Celle
+scaricate insieme" valuta le celle dello stesso pacco. In "Storico" restano
+tutte le scariche concluse, in una pagina sola con quattro riquadri che
+scorrono ognuno per conto suo: andamento delle celle, affidabilita' delle
+coppie, elenco delle scariche e grafico della scarica scelta. Un clic su una
+cella o una coppia filtra l'elenco; un clic su una scarica (o le frecce su e
+giu') la mostra nel grafico. Lo storico finisce anche in archivio-ultraduo.json. I registri CSV
+copiati a mano in "Graupner Ultraduo/" (anche quelli di altri programmi con le
+stesse colonne) vengono letti da soli: le loro scariche entrano nello storico
+e aprendo una scarica puoi scegliere i codici delle celle. Funziona con il
+registro in corso e con i file aperti.
+
+Archivio celle: codici, modello, capacita', note e misure, con "Esporta
+archivio" e "Importa archivio"; con la cartella autorizzata ne viene scritta
+una copia in Graupner Ultraduo/archivio-ultraduo.json.
+
+
+TOOLKITRC M8D
+=============
+
+L'M8D salva sulla scheda SD un registro per ogni processo (es.
+CH0_NiMh_2S_3_H-F.xls). La pagina M8D li legge senza collegare il caricatore.
+
+1. Togli la scheda SD dal caricatore e inseriscila nel computer.
+2. Nel menu apri "Toolkit M8D" e premi "Carica file" (o trascina i file nel
+   riquadro a sinistra). Puoi caricarne piu' di uno: la barra mostra
+   l'avanzamento e ogni file compare con nome, impostazioni, fasi e capacita'.
+3. Associa le celle B1, B2... ai codici dell'archivio. Se il nome del file
+   finisce con i codici (es. ..._H-F.xls: B1 = H, B2 = F) lo fa da solo.
+
+Formati letti: i .xls dell'M8D (testo con sezioni Items, Data, End), gli stessi
+salvati in Excel come .xlsx, e i fogli con le sole colonne Time, Vout, Iout,
+Capa, B1...B6 (fino a 6 celle). Se carichi due volte lo stesso registro in formati diversi,
+l'app lo riconosce e ne tiene uno solo.
+
+Grafico: scegli la fase (tutto il registro, una scarica o una carica); con piu'
+file le curve si sovrappongono, allineate all'inizio o alla fine della fase.
+Trascina per ingrandire un intervallo, rotella per ingrandire in verticale,
+doppio clic per la vista intera.
+
+Accoppiamento: per ogni cella la tensione a riposo e a 15, 30, 45, 60 e 90 s
+sotto carico, la tensione media e a fine scarica, la resistenza interna stimata.
+"Migliori coppie" abbina le celle con la differenza piu' bassa (misurate alla
+stessa corrente); "Coppie nei file" valuta le celle gia' scaricate insieme.
+
+Archivio celle: codici, modello, capacita' e note, con tutte le misure.
+"Esporta archivio" e "Importa archivio" lo salvano e lo ripristinano; con la
+cartella Zakkenstein autorizzata l'app copia i registri in
+Toolkit M8D/registri e l'archivio in Toolkit M8D/archivio-m8d.json.
+
+
+NC3000 OCTA
+===========
+
+Coppie di slot: il pulsante con la catena accanto al numero dello slot
+collega due slot (coppia A, B, C, D, con lo stesso colore). Un programma, una
+sequenza o un arresto su uno slot vale anche per il suo compagno, cosi' le
+due pile di una coppia ciclano insieme. Dal menu della catena puoi anche
+collegare in un colpo le coppie consigliate dall'ultimo accoppiamento.
+
+
+SE IL CARICATORE NON VIENE TROVATO
+----------------------------------
+
+1. Chiudi l'app SkyCharger sul telefono, o spegni il Bluetooth del telefono. Il
+   caricatore accetta una sola connessione e, mentre e' collegato, non si fa
+   vedere da altri.
+2. Su Mac: Impostazioni di Sistema, Privacy e sicurezza, Bluetooth. Attiva
+   Google Chrome e riavvia Chrome. Su Windows: Impostazioni, Bluetooth e
+   dispositivi, controlla che il Bluetooth sia acceso e che l'Octa non sia gia'
+   abbinato.
+3. Nell'app premi "Tutti i dispositivi" e cerca un nome che inizia con
+   "#Charger".
+4. Se non appare ancora, apri chrome://bluetooth-internals, scheda Devices,
+   premi Start Scan e annota il nome con cui si annuncia il caricatore.
+
+
+DOPO UNO STANDBY O UNA FINESTRA CHIUSA PER ERRORE
+-------------------------------------------------
+
+Il caricatore continua da solo. Al collegamento l'app legge soltanto lo stato
+degli slot e non invia comandi, quindi non interrompe cio' che il caricatore sta
+facendo.
+
+Se il caricatore non compare nella ricerca, il PC e' rimasto collegato dalla
+sessione precedente. Liberalo cosi':
+
+1. chiudi Chrome del tutto (su Mac Cmd+Q, su Windows tutte le finestre) e
+   riapri Zakkenstein;
+2. se non basta, spegni e riaccendi il Bluetooth del PC;
+3. premi "Connetti caricatore".
+
+
+PRIMO COLLAUDO DEI COMANDI
+--------------------------
+
+Al primo collegamento l'app chiede di riconoscere come l'Octa numera gli slot.
+Metti una pila nello slot 3 o 4 e premi "Riconosci la codifica" (in
+Impostazioni): l'app fa una carica di prova a 0,2 A per pochi secondi, prova
+solo valori validi (1-8) e ricorda il risultato. Se dopo un "Avvia" uno slot non
+parte entro qualche secondo, l'app lo segnala.
+
+Se il caricatore resta bloccato su una schermata e i tasti non rispondono:
+chiudi l'app, stacca l'alimentazione USB-C per 10 secondi e riattaccala.
+
+"Ferma tutto" in alto a destra (con doppia conferma, oppure Esc premuto due
+volte) ferma subito tutti gli slot e le sequenze.
+
+Comanda il caricatore: l'app segue lo stato che legge dall'Octa.
+- Uno slot in funzione (programma del caricatore, sequenza o accoppiamento) non
+  accetta altri comandi: il menu dello slot mostra cosa sta facendo e offre
+  solo "Ferma lo slot"; negli elenchi degli slot di Programmi, Sequenze e
+  Accoppiamento e' barrato. Ferma lo slot o attendi la fine.
+- Quando l'Octa resta su "Carica completa" o "Scarica completa" per un minuto,
+  l'app rilascia lo slot (comando di arresto) e mostra di nuovo la tensione
+  reale.
+- Sequenza del ciclo: l'Octa numera le sequenze in modo diverso dall'NC3000
+  Pro. L'app usa la numerazione dell'Octa e controlla la prima fase: se il
+  caricatore parte con la fase sbagliata, corregge la numerazione e riavvia il
+  ciclo su quello slot. In Impostazioni, "Numerazione delle sequenze del ciclo"
+  la mostra e permette di cambiarla.
+- Le letture continuano anche con la finestra in secondo piano. Lasciala aperta
+  e non mettere il PC in standby durante le misure.
+
+
+ACCOPPIAMENTO
+-------------
+
+Il ciclo di accoppiamento carica le pile, le scarica per 90 secondi alla
+corrente impostata e registra la tensione a 0 s (appena prima del carico) e
+sotto carico a 15, 30, 45, 60 e 90 secondi, insieme alla resistenza interna. Le
+migliori coppie compaiono da sole appena almeno due pile sono misurate. Per
+confrontare le pile, misurale alla stessa corrente di scarica. Nella vista
+"Storico" trovi l'affidabilita' delle coppie e l'andamento di ogni pila nel
+tempo.
+
+Nelle coppie entrano solo le misure del ciclo di accoppiamento e, nei Cicli del
+caricatore, le scariche a 2,5 A che l'app vede arrivare da carica -> pausa ->
+scarica (per esempio Ciclo con carica 1 A, "Pausa dopo la carica" e scarica
+2,5 A). La tensione a 0 s e' quella assestata a fine pausa (media delle letture
+degli ultimi 10 secondi di pausa); l'inizio della scarica e' il T0. Appena
+passano 90 s i valori a 0, 15, 30, 45, 60 e 90 s compaiono in Accoppiamento e
+nello storico, senza aspettare la fine della scarica. Se le letture si
+diradano (piu' di 6 secondi tra una e l'altra, per esempio con il PC in
+standby) la misura resta nello storico della cella ma non entra nelle coppie.
+
+Lo storico degli accoppiamenti resta nel browser: con "Esporta storico" (vista
+Storico in Accoppiamento) lo salvi in un file .json e con "Importa storico" lo
+ricarichi, anche in una versione nuova dell'app. "Esporta archivio celle" lo
+include, e con la cartella Zakkenstein autorizzata e' anche in
+Skyrc NC3000 Octa/archivio-octa.json.
+
+
+ARCHIVIO CELLE
+--------------
+
+Scrivi il codice della stilo (es. NC-01) nel campo "Cella" della sua scheda
+slot: le misure fatte in quello slot vengono salvate su quella cella. Con il
+pulsante "Catalogo celle" (in Impostazioni) rinomini le celle e ne modifichi
+modello e capacita'. In Accoppiamento, con "Archivio celle", puoi accoppiare
+piu' di 8 pile misurate in sessioni diverse.
+
+
+SESSIONI SALVATE
+----------------
+
+Finche' sei collegato al caricatore, l'app salva la sessione da sola in
+Skyrc NC3000 Octa/sessioni dentro la cartella Zakkenstein, ogni 30 secondi e alla
+disconnessione. Per ogni sessione crea tre file:
+
+- octa-AAAA-MM-GG_hh-mm-telemetria.csv : tensione, corrente, mAh, stato e
+  IR di ogni slot nel tempo;
+- octa-AAAA-MM-GG_hh-mm-indice.csv : indice di scarica (0-90 s) e IR per
+  slot;
+- octa-AAAA-MM-GG_hh-mm.xlsx : gli stessi dati in un file Excel con i fogli
+  Telemetria, Indice di scarica e Sessione.
+
+I CSV usano il punto e virgola e la virgola decimale, cosi' si aprono bene in
+Excel in italiano. Per consultare i dati senza caricatore premi "Importa dati" e
+scegli il file .xlsx, oppure i due .csv insieme.
+
+
+ARCHIVIO E COPIA DI SICUREZZA
+-----------------------------
+
+Archivio celle, preset e sequenze sono salvati nel browser, legati
+all'indirizzo da cui apri la pagina (il sito del progetto e il file sul
+computer hanno archivi separati). A ogni modifica l'app ne scrive anche una
+copia in Skyrc NC3000 Octa/archivio-octa.json: per ripristinarla, o portarla su un altro
+computer, usa "Importa archivio celle" in Impostazioni e scegli quel file.
+
+
+FILE DEL PROGETTO
+-----------------
+
+Zakkenstein.html    l'applicazione completa (logo incluso nella pagina)
+LICENSE             licenza MIT
+LEGGIMI.txt         questa guida
+Skyrc NC3000 Octa/, Skyrc NC3000 Pro/, Graupner Ultraduo/, Toolkit M8D/
+                    cartelle dati dei caricatori (l'app le crea se mancano)
+
+
+PROGETTI OPEN SOURCE E LICENZE
+------------------------------
+
+Zakkenstein e' software libero, distribuito con licenza MIT (vedi il file LICENSE).
+
+I protocolli vengono dal lavoro di questi progetti della community:
+
+- niobos/skyrc-nc3000
+  https://github.com/niobos/skyrc-nc3000
+  Telemetria dell'NC3000 Octa e struttura dei messaggi. Nessuna licenza
+  dichiarata: usato come documentazione del protocollo, senza copiarne il
+  codice.
+
+- dad-codes/nc3000-pro
+  https://github.com/dad-codes/nc3000-pro
+  Comandi di avvio e arresto dell'NC3000 Pro. Licenza MIT.
+
+- sidhantgoel/SkyCharger
+  https://github.com/sidhantgoel/SkyCharger
+  Elenco dei comandi dei caricatori SkyRC. Licenza MIT.
+
+- GNU DataExplorer (Winfried Bruegmann), modulo UltramatUDP
+  https://www.nongnu.org/dataexplorer/
+  Formato dei pacchetti USB del Graupner Ultra Duo Plus 40/45/50/60/80
+  (velocita', lunghezze e posizione dei campi). Licenza GPL v3: usato come
+  documentazione del protocollo, senza copiarne il codice.
+
+Zakkenstein non e' affiliato a SkyRC, Graupner o ToolkitRC; i marchi
+appartengono ai rispettivi proprietari. Il software e' fornito "cosi' com'e'",
+senza garanzie: usalo vicino al caricatore e con i limiti di sicurezza attivi.
+
+
+SOSTIENI IL PROGETTO
+--------------------
+
+https://ko-fi.com/zakkarywyland

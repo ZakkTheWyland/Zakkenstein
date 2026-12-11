@@ -1,0 +1,2 @@
+Cartella dati di Graupner Ultraduo: qui Zakkenstein salva sessioni, registri e archivio. I file di dati non vanno caricati su GitHub.
+Data folder for Graupner Ultraduo: Zakkenstein saves sessions, logs and archive here. Data files are not uploaded to GitHub.
