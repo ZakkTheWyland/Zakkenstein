@@ -4,6 +4,18 @@
 
 **EN** · A single web page to connect, from the computer, the chargers used in Mini 4WD races: real-time telemetry, programs, sequences, NiMH battery matching and cell archive. Nothing to install: it opens in Chrome or Edge and works locally, with no account and no server.
 
+![Zakkenstein](docs/screenshots/01-menu.png)
+
+## Schermate · Screenshots
+
+Dati simulati · Simulated data
+
+| | |
+|---|---|
+| **NC3000 Octa** – slot, coppie collegate e grafico · slots, linked pairs and chart<br>![NC3000 Octa](docs/screenshots/02-octa.png) | **NC3000 Octa** – confronto degli 8 slot · 8-slot comparison<br>![Confronto slot](docs/screenshots/03-octa-confronto.png) |
+| **Ultra Duo** – registro in tempo reale su due uscite · real-time log on two outputs<br>![Ultra Duo](docs/screenshots/04-ultraduo.png) | **Ultra Duo** – storico delle scariche e accoppiamento · discharge history and matching<br>![Storico Ultra Duo](docs/screenshots/05-ultraduo-storico.png) |
+| **Toolkit M8D** – registri della scheda SD · SD card logs<br>![Toolkit M8D](docs/screenshots/06-m8d.png) | **English** – lingua inglese · English language<br>![English](docs/screenshots/07-menu-en.png) |
+
 ## Caricatori · Chargers
 
 | Caricatore · Charger | Collegamento · Connection | Stato · Status |
