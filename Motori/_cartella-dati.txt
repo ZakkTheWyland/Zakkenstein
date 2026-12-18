@@ -1,0 +1,2 @@
+Cartella dati di Giri motore: qui Zakkenstein salva motori.txt e misure.txt. I file di dati non vanno caricati su GitHub.
+Data folder for Motor RPM: Zakkenstein saves motori.txt and misure.txt here. Data files are not uploaded to GitHub.
