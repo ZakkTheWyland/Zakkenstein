@@ -18,6 +18,9 @@ Caricatori:
 - Graupner Ultra Duo ..... disponibile (Plus 40/45/50/60/80, USB in tempo reale)
 - ToolkitRC M8D .......... disponibile (registri della scheda SD)
 
+Motori:
+- Giri motore ............ disponibile (microfono, registrazioni, valori laser)
+
 
 COSA SERVE
 ----------
@@ -28,6 +31,9 @@ COSA SERVE
   fissi senza Bluetooth basta una chiavetta BLE.
 - Google Chrome o Microsoft Edge aggiornati. Safari e Firefox non supportano il
   Bluetooth dalle pagine web.
+- Per Giri motore: un microfono (quello del portatile o del telefono). Questa
+  sezione funziona anche da telefono, Android e iPhone, aprendo il sito del
+  progetto.
 
 
 AVVIO
@@ -61,6 +67,7 @@ sottocartella per ogni caricatore e ci salva i suoi dati:
   |- Skyrc NC3000 Pro/
   |- Graupner Ultraduo/   registri CSV dell'Ultra Duo
   |- Toolkit M8D/         registri/ e archivio-m8d.json
+  |- Motori/              motori.txt e misure.txt (testo tabulato, per Excel)
 
 Se alla riapertura Chrome chiede di nuovo il permesso, basta un clic su
 "Riattiva la cartella" in fondo al menu.
@@ -160,6 +167,50 @@ Archivio celle: codici, modello, capacita' e note, con tutte le misure.
 "Esporta archivio" e "Importa archivio" lo salvano e lo ripristinano; con la
 cartella Zakkenstein autorizzata l'app copia i registri in
 Toolkit M8D/registri e l'archivio in Toolkit M8D/archivio-m8d.json.
+
+
+GIRI MOTORE
+===========
+
+Misura i giri dei motori Mini 4WD dal suono, senza collegare nulla: il
+microfono del computer o del telefono sente il ticchettio del collettore
+(6 impulsi per giro) e l'app lo trasforma in giri al minuto.
+
+Primi passi:
+1. In Archivio > Motori scrivi la sigla del motore (es. HD-01), scegli il tipo
+   e premi "Aggiungi". Un motore alla volta: la sigla successiva e' gia'
+   proposta.
+2. Alimenta il motore con un alimentatore regolato (di solito 2,8 V) e scrivi
+   il valore in "Voltaggio Alimentazione". Scegli il senso di rotazione:
+   + su + (diretto) o + su - (inverso).
+3. Premi "Microfono" e consenti l'accesso. Tieni il telefono o il microfono a
+   2-5 cm dal motore, ruote sollevate, finche' compare "Motore riconosciuto".
+4. Premi "Misura 3 s" e poi "Salva in archivio": viene salvato il valore medio
+   con la tolleranza (+/-).
+
+Lettura:
+- Armonica: x6 (collettore) e' quella giusta per i motori Mini 4WD. Se un
+  motore da' il doppio o la meta' del reale, prova x3, x2 o x1.
+- Calibra: se hai un contagiri laser, scrivi il valore noto e le misure
+  successive vengono corrette dello stesso rapporto.
+- Carica registrazione: analizza un file audio fatto col telefono (ai box o
+  quando il microfono non e' disponibile).
+- Simulazione: un motore finto per provare la sezione.
+
+Archivio:
+- Motori: ultimo valore col microfono e col laser, scarto tra i due e
+  andamento rispetto alla misura precedente. Clic su un motore per il suo
+  grafico e per aggiungere a mano un valore letto col contagiri laser.
+- Range gare: i giri massimi per tipo di motore secondo il regolamento.
+  Pallino verde entro il limite, rosso oltre.
+- Misure: tutte le letture, filtrabili per motore e per fonte; clic sulle
+  intestazioni per ordinare.
+- Copia lista / Condividi: l'elenco pronto da incollare sul telefono per le
+  gare (WhatsApp, Note, Telegram). Copia CSV per Excel.
+
+Con la cartella Zakkenstein autorizzata, l'archivio viene scritto in automatico
+in Motori/motori.txt e Motori/misure.txt. Aprendo Zakkenstein su un altro
+computer con la stessa cartella, l'archivio viene ricaricato da questi file.
 
 
 NC3000 OCTA
